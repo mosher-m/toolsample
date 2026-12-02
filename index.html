@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megan Mosher Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Megan Mosher</h1>
+<p class="lead">Tools I built to automate quality review, expert screening, and team workflows around LLMs. Each one runs below as an interactive mockup with fictional sample data.</p>
+<p class="meta">megansmosher@gmail.com · Aurora, CO</p>
+<nav class="scroll" aria-label="Tools">
+<a href="#audit">Audit desk</a><a href="#checklist">Review checklist</a><a href="#docqa">Doc QA sidebar</a><a href="#checker">QA checker</a><a href="#screen">Screening parser</a><a href="#dedup">Duplicate filter</a>
+</nav>
+</div></header>
+
+<section class="band" id="audit"><div class="wrap tool">
+<div class="info">
+<h2>Audit desk</h2>
+<p class="runs">Bookmarklet that runs on top of the task platform</p>
+<p>Auditors were writing feedback from scratch, so scores and comments drifted from one reviewer to the next.</p>
+<ul><li>Rate a task on seven quality dimensions</li><li>Flag errors from a fixed taxonomy, each with a note</li><li>Compile it all into consistent feedback, ready to paste</li></ul>
+<p class="built">JavaScript, injected into the page. Needs no access to the platform's code.</p>
+</div>
+<div class="win"><div class="bar"><span>task review: sample task</span><span>audit desk on</span></div>
+<div class="pad desk">
+<div class="task">
+<h3>Supplier termination terms</h3>
+<p><b>Prompt.</b> Across the three supplier agreements, identify which permit termination for convenience, the notice each requires, and any early-termination fee. Return one row per agreement and cite the section.</p>
+<div class="scroll"><table><thead><tr><th>Agreement</th><th>Convenience</th><th>Notice</th><th>Fee</th></tr></thead><tbody>
+<tr><td>Harbor &amp; Pine</td><td>Yes</td><td>60 days</td><td>None (§14.2)</td></tr>
+<tr><td>Quillfeather</td><td>No, for cause</td><td>30-day cure</td><td>None (§9.1)</td></tr>
+<tr><td>Brightwater</td><td>Yes</td><td>90 days</td><td>15% of remaining annual minimum</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:8px">Golden answer under review. The agreements are fictional.</p>
+</div>
+<div class="panel" id="ad"></div>
+</div></div>
+</div></section>
+
+<section class="band" id="checklist"><div class="wrap tool">
+<div class="info">
+<h2>Review checklist</h2>
+<p class="runs">Bookmarklet that runs on top of the task platform</p>
+<p>A multi-stage review flow has dozens of checks, and skipped steps were the most common source of missed errors.</p>
+<ul><li>Walks the reviewer through each stage in order</li><li>Tracks progress per stage and overall</li><li>Turns unchecked items into notes for the writer</li></ul>
+<p class="built">JavaScript, loaded from an external file so updates reach every reviewer at once.</p>
+</div>
+<div class="win"><div class="bar"><span>task review: sample task</span><span id="ckn"></span></div>
+<div class="pad">
+<div class="prog"><i id="ckp"></i></div>
+<div id="ck"></div>
+<div class="row" style="margin-top:8px"><button class="btn pri" id="ckgo" type="button">Copy remaining as notes</button><button class="btn" id="ckrs" type="button">Reset</button></div>
+<pre id="ckout" style="margin-top:10px"></pre>
+</div></div>
+</div></section>
+
+<section class="band" id="docqa"><div class="wrap tool">
+<div class="info">
+<h2>Doc QA sidebar</h2>
+<p class="runs">Google Apps Script sidebar bound to a Google Doc</p>
+<p>Guidelines and drafts lived in Google Docs, so checks had to happen there rather than in a separate tool.</p>
+<ul><li>Runs rule checks across the whole draft</li><li>Lists each finding with the sentence it came from</li><li>Click a finding to jump to it in the document</li></ul>
+<p class="built">Google Apps Script with an HTML sidebar. Edit the sample text to try your own.</p>
+</div>
+<div class="win"><div class="bar"><span>Reviewer guidelines (draft)</span><span>QA sidebar</span></div>
+<div class="docqa">
+<div class="doc" id="doc"></div>
+<div class="side">
+<div class="row" style="margin-bottom:10px"><button class="btn pri" id="dqgo" type="button">Run checks</button><button class="btn" id="dqed" type="button">Edit text</button></div>
+<div id="finds"></div>
+</div>
+</div></div>
+</div></section>
+
+<section class="band" id="checker"><div class="wrap tool">
+<div class="info">
+<h2>QA checker</h2>
+<p class="runs">Web app deployed on Netlify, calling hosted LLM APIs</p>
+<p>Reviewers needed an automated first pass that could score a response against its rubric before a person looked at it.</p>
+<ul><li>Splits the rubric into batches that fit a free model's context window</li><li>Paces requests to stay under rate limits, and switches provider on errors</li><li>Merges verdicts into one report for a human reviewer to confirm</li></ul>
+<p class="built">JavaScript, serverless functions, LLM APIs. This demo replays a run with pre-written verdicts and makes no live calls.</p>
+</div>
+<div class="win"><div class="bar"><span>qa-checker</span><span>simulated run</span></div>
+<div class="pad">
+<div class="pipe"><div class="st">Load rubric</div><div class="st">Batch</div><div class="st">Call model</div><div class="st">Merge</div><div class="st">Report</div></div>
+<div class="row">
+<label class="f" for="mbsz">Batch size <select id="mbsz"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label class="f" for="mbpace">Pace (ms) <input id="mbpace" type="number" min="200" max="2000" step="100" value="800"></label>
+<button class="btn pri" id="mbgo" type="button">Run again</button>
+</div>
+<div class="mb">
+<div><p class="ph">Response being checked</p>
+<p class="resp">Harbor &amp; Pine: terminable for convenience on 60 days' notice, no fee (§14.2). Quillfeather: terminable for convenience on 30 days' notice (§9.1). Brightwater: terminable for convenience on 90 days' notice; early termination costs 15% of contract value.</p>
+<pre id="mblog"></pre></div>
+<div><p class="ph">Verdicts</p><div id="mbres"></div></div>
+</div>
+</div></div>
+</div></section>
+
+<section class="band" id="screen"><div class="wrap tool">
+<div class="info">
+<h2>Screening parser</h2>
+<p class="runs">Browser tool for an expert-screening team</p>
+<p>Screeners spent most of their time on mechanical checks, leaving less for the judgment calls that actually needed them.</p>
+<ul><li>Turns a screening spec into rules</li><li>Checks hard requirements automatically</li><li>Sends ambiguous cases and judgment items to a person</li></ul>
+<p class="built">JavaScript and an LLM that reads the spec. Here, a rule parser stands in for the LLM step. Edit the spec and run it.</p>
+</div>
+<div class="win"><div class="bar"><span>screening: sample spec</span><span>4 candidates</span></div>
+<div class="pad">
+<label class="ph" for="spec" style="display:block">Screening spec</label>
+<textarea id="spec" rows="4">Must have 5+ years in commercial contract negotiation. Must be currently employed. Must hold a JD or equivalent. Experience with supply-chain agreements preferred. Should be able to explain market-standard termination terms.</textarea>
+<div class="row" style="margin-top:8px"><button class="btn pri" id="scgo" type="button">Parse and run</button></div>
+<div class="rules" id="rules"></div>
+<div class="scroll"><table class="cand"><thead><tr><th>Candidate</th><th>Automatic checks</th><th>Outcome</th></tr></thead><tbody id="cands"></tbody></table></div>
+</div></div>
+</div></section>
+
+<section class="band" id="dedup"><div class="wrap tool">
+<div class="info">
+<h2>Duplicate filter</h2>
+<p class="runs">Chrome extension for a busy team chat</p>
+<p>Project channels with hundreds of researchers filled up with the same questions and reminders, burying the messages that mattered.</p>
+<ul><li>Scores each new message against earlier ones for similarity</li><li>Collapses near-duplicates under the first message</li><li>One slider sets how strict the match is</li></ul>
+<p class="built">The extension runs a MiniLM embedding model in the browser with Transformers.js. This demo uses simpler word-overlap scoring.</p>
+</div>
+<div class="win"><div class="bar"><span>#project-general</span><span id="ddn"></span></div>
+<div class="pad">
+<div class="row"><label class="f" for="ddt">Match threshold</label><input id="ddt" type="range" min="0.5" max="0.95" step="0.05" value="0.65"><span id="ddv" class="small"></span></div>
+<div class="msgs" id="msgs"></div>
+</div></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>All demos are rebuilt with fictional content and simplified logic. They contain no client data, project specifications, or platform interfaces.</p>
+<p>megansmosher@gmail.com</p>
+</div></footer>
+
+<script src="js/common.js"></script>
+<script src="js/audit-desk.js"></script>
+<script src="js/review-checklist.js"></script>
+<script src="js/doc-qa.js"></script>
+<script src="js/qa-checker.js"></script>
+<script src="js/screening-parser.js"></script>
+<script src="js/duplicate-filter.js"></script>
+</body>
+</html>
