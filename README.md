@@ -2,7 +2,7 @@
 
 Interactive demos of tools I've built for LLM evaluation, QA review, and workflow automation.
 
-**Live site:** https://mosher-m.github.io/tools
+**Live site:** https://mosher-m.github.io/toolsample
 
 Every demo here is a rebuilt mockup with fictional sample content and simplified logic. None of it contains client data, project specifications, or platform interfaces.
 
@@ -39,4 +39,4 @@ js/duplicate-filter.js
 
 Plain HTML, CSS, and JavaScript, with no build step or dependencies. Open `index.html` in a browser to run it locally.
 
-Megan Mosher · megansmosher@gmail.com
+megansmosher@gmail.com
